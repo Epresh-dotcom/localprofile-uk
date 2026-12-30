@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-Minute Client Intake Form — 48-Hour GBP Upgrade Pack</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-icon">G<span>+</span></span>
+        <span data-cfg="brandName">LocalProfile UK</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">← Back to Offer Page</a>
+        <a href="studio.html" id="localOwnerNav" class="owner-pill" style="display:none;">Owner Studio →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:42px;">
+    <div class="container-narrow">
+      <!-- Status Banner -->
+      <div id="paidBanner" class="alert-box alert-success" style="display:none;">
+        <strong>Payment Received — Thank You!</strong> Please fill out the 5 quick questions below (takes ~2 minutes) so we can start your 48-hour Google Business Profile upgrade.
+      </div>
+      <div id="demoBanner" class="alert-box alert-info" style="display:none;">
+        <strong>Demo / Direct Intake Mode:</strong> Submitting this form saves the client brief straight into your <strong>Owner Studio Order Queue</strong> so you can generate their PDF Upgrade Pack in 1 click.
+      </div>
+
+      <!-- Intake Form Card (Exact 5 Questions from Step 2) -->
+      <div id="intakeFormCard" class="card">
+        <div style="margin-bottom:24px; border-bottom:1px solid var(--border-light); padding-bottom:18px;">
+          <span class="badge badge-emerald" style="margin-bottom:8px;">Final Step • Takes 2 Minutes</span>
+          <h1 style="font-size:1.65rem; margin-bottom:6px;">Your 48-Hour Profile Upgrade Details</h1>
+          <p style="margin:0; color:var(--slate-600); font-size:0.95rem;">
+            Answer these 5 short questions in plain notes—no need to polish your wording. We handle all the copywriting and audit checks for you.
+          </p>
+        </div>
+
+        <form id="gbpIntakeForm">
+          <!-- Question 1: Business name & Google Maps link (or postcode) -->
+          <div class="form-group">
+            <label class="form-label" for="businessName">1. Business name &amp; Google Maps link (or postcode) *</label>
+            <span class="form-hint">Enter your exact trading name on Google plus a Maps link or UK postcode so we find the right listing.</span>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <input
+                type="text"
+                id="businessName"
+                name="businessName"
+                class="form-control"
+                placeholder="e.g. Fenland Heating &amp; Gas Ltd"
+                required
+              />
+              <input
+                type="text"
+                id="mapsLink"
+                name="mapsLink"
+                class="form-control"
+                placeholder="Google Maps link or postcode (e.g. PE1 2AA)"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Question 2: Top 3 services -->
+          <div class="form-group">
+            <label class="form-label" for="mainServices">2. Top 3 services you want more enquiries for *</label>
+            <span class="form-hint">Tell us the highest-value or bread-and-butter jobs you want the phone ringing for most.</span>
+            <textarea
+              id="mainServices"
+              name="mainServices"
+              class="form-control"
+              rows="2"
+              placeholder="e.g. Emergency boiler repair, annual Gas Safe boiler servicing, new combi boiler installations"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Question 3: Areas/towns covered -->
+          <div class="form-group">
+            <label class="form-label" for="serviceAreas">3. Areas / towns you cover *</label>
+            <span class="form-hint">Include your main town plus nearby towns, postcodes, or radius you travel to.</span>
+            <input
+              type="text"
+              id="serviceAreas"
+              name="serviceAreas"
+              class="form-control"
+              placeholder="e.g. Peterborough and within 15 miles (Stamford, Market Deeping, Bourne)"
+              required
+            />
+          </div>
+
+          <!-- Question 4: Qualifications, guarantees, selling points -->
+          <div class="form-group">
+            <label class="form-label" for="trustSignals">4. Any qualifications, guarantees, or selling points *</label>
+            <span class="form-hint">Tap any quick tags below or type your own accreditations, years of experience, and promises.</span>
+            <textarea
+              id="trustSignals"
+              name="trustSignals"
+              class="form-control"
+              rows="3"
+              placeholder="e.g. Gas Safe registered, free no-obligation quotes, 15+ years experience, 12-month workmanship guarantee"
+              required
+            ></textarea>
+            <div class="chip-row" aria-label="Quick UK trust signal tags">
+              <button type="button" class="chip-btn" data-chip="Gas Safe Registered">+ Gas Safe Registered</button>
+              <button type="button" class="chip-btn" data-chip="NICEIC Approved">+ NICEIC Approved</button>
+              <button type="button" class="chip-btn" data-chip="Free No-Obligation Quotes">+ Free Quotes</button>
+              <button type="button" class="chip-btn" data-chip="10+ Years Experience">+ 10+ Years Experience</button>
+              <button type="button" class="chip-btn" data-chip="Fully Insured">+ Fully Insured</button>
+              <button type="button" class="chip-btn" data-chip="No Call-Out Fee">+ No Call-Out Fee</button>
+              <button type="button" class="chip-btn" data-chip="12-Month Workmanship Guarantee">+ 12-Month Guarantee</button>
+              <button type="button" class="chip-btn" data-chip="Family-Run Local Business">+ Family-Run</button>
+            </div>
+          </div>
+
+          <!-- Question 5: Best email address -->
+          <div class="form-group">
+            <label class="form-label" for="clientEmail">5. Best email address to send the finished PDF pack to *</label>
+            <span class="form-hint">Your ready-to-paste PDF Upgrade Pack will arrive here within 48 hours.</span>
+            <input
+              type="email"
+              id="clientEmail"
+              name="clientEmail"
+              class="form-control"
+              placeholder="you@yourbusiness.co.uk"
+              required
+            />
+          </div>
+
+          <div style="padding-top:8px;">
+            <button type="submit" id="submitBtn" class="btn btn-primary btn-lg" style="width:100%;">
+              Submit My Details &amp; Start 48-Hour Delivery
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Confirmation Screen -->
+      <div id="confirmationCard" class="card" style="display:none;">
+        <span class="badge badge-emerald" style="margin-bottom:10px;">✓ Brief Received</span>
+        <h2 style="margin-bottom:8px;">All Set — Your 48-Hour Upgrade Pack Is Underway!</h2>
+        <p style="color:var(--slate-600); margin-top:0;">
+          We have logged your profile details for <strong id="confBizName">your business</strong> and will send your finished PDF pack to <strong id="confEmail">your email</strong> within <span data-cfg="turnaroundHours">48</span> hours.
+        </p>
+
+        <div id="webhookStatusNote" class="alert-box alert-success" style="display:none;"></div>
+
+        <div style="background:var(--bg-page); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:16px; margin:18px 0; font-size:0.88rem;">
+          <div style="font-weight:700; margin-bottom:6px;">Summary Submitted:</div>
+          <div id="confSummary" style="color:var(--slate-600); white-space:pre-line;"></div>
+        </div>
+
+        <!-- Fallback Email Button if hosted statically without Formspree endpoint -->
+        <div id="mailtoFallbackBox" style="display:none; margin-bottom:18px;">
+          <a id="mailtoFallbackBtn" href="#" class="btn btn-navy" style="width:100%;">
+            Click Here to Confirm Brief via Email →
+          </a>
+        </div>
+
+        <!-- Owner Local Quick Action -->
+        <div id="localStudioJump" style="display:none; border-top:1px solid var(--border-light); padding-top:18px; margin-top:14px;">
+          <div style="font-size:0.85rem; color:var(--slate-600); margin-bottom:10px;">
+            <strong>Owner Action:</strong> This submission is now waiting in your Studio Order Queue. Open it directly to run the AI prompt and export the branded PDF:
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a id="openInStudioBtn" href="studio.html" class="btn btn-primary">
+              Open Order in Fulfilment Studio →
+            </a>
+            <button type="button" id="copyImportCodeBtn" class="btn btn-outline">
+              Copy Studio Import Code
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong data-cfg="brandName">LocalProfile UK</strong> • Need help? Email <a id="footerMail" href="mailto:hello@localprofile.co.uk" data-cfg="contactEmail">hello@localprofile.co.uk</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.GBPConfig.get();
+
+      document.querySelectorAll("[data-cfg]").forEach((el) => {
+        const key = el.getAttribute("data-cfg");
+        if (cfg[key] !== undefined && cfg[key] !== "") el.textContent = cfg[key];
+      });
+      document.getElementById("footerMail").href = "mailto:" + cfg.contactEmail;
+
+      const params = new URLSearchParams(location.search);
+      const isLocal =
+        location.protocol === "file:" ||
+        location.hostname === "localhost" ||
+        location.hostname === "127.0.0.1" ||
+        location.hostname === "";
+
+      if (isLocal) {
+        document.getElementById("localOwnerNav").style.display = "inline-flex";
+      }
+
+      if (params.get("paid") === "1") {
+        document.getElementById("paidBanner").style.display = "block";
+      } else if (params.get("demo") === "1" || isLocal) {
+        document.getElementById("demoBanner").style.display = "block";
+      }
+
+      // Quick trust-signal chips
+      const trustInput = document.getElementById("trustSignals");
+      document.querySelectorAll(".chip-btn").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const val = chip.getAttribute("data-chip");
+          const cur = trustInput.value.trim();
+          if (!cur) {
+            trustInput.value = val;
+          } else if (!cur.toLowerCase().includes(val.toLowerCase())) {
+            trustInput.value = cur.replace(/,\s*$/, "") + ", " + val;
+          }
+          trustInput.focus();
+        });
+      });
+
+      let latestImportCode = "";
+
+      document.getElementById("gbpIntakeForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting your details...";
+
+        const payload = {
+          businessName: document.getElementById("businessName").value.trim(),
+          mapsLink: document.getElementById("mapsLink").value.trim(),
+          mainServices: document.getElementById("mainServices").value.trim(),
+          serviceAreas: document.getElementById("serviceAreas").value.trim(),
+          trustSignals: document.getElementById("trustSignals").value.trim(),
+          clientEmail: document.getElementById("clientEmail").value.trim()
+        };
+
+        // 1. Save to local Studio queue
+        const savedOrder = window.GBPConfig.saveOrder(payload);
+
+        // 2. Encode portable Studio Import Code (safe UTF-8 base64)
+        const jsonStr = JSON.stringify(payload);
+        latestImportCode = "GBP-BRIEF:" + btoa(unescape(encodeURIComponent(jsonStr)));
+
+        // 3. Optional remote webhook / FormSubmit / Formspree submission for hosted deployments
+        let sentViaWebhook = false;
+        if (cfg.formEndpoint && cfg.formEndpoint.trim() !== "") {
+          try {
+            const resp = await fetch(cfg.formEndpoint.trim(), {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify(
+                Object.assign({}, payload, {
+                  _subject: "New £79 GBP Upgrade Order: " + payload.businessName,
+                  _template: "table",
+                  checkoutSessionId: params.get("session_id") || "",
+                  studioImportCode: latestImportCode
+                })
+              )
+            });
+            const resData = await resp.json().catch(() => ({}));
+            if (resp.ok && resData.success !== "false" && resData.success !== false) {
+              sentViaWebhook = true;
+            }
+          } catch (err) {
+            console.warn("Remote form endpoint failed:", err);
+          }
+        }
+
+        // 4. Populate Confirmation UI
+        document.getElementById("intakeFormCard").style.display = "none";
+        document.getElementById("confirmationCard").style.display = "block";
+        document.getElementById("confBizName").textContent = payload.businessName;
+        document.getElementById("confEmail").textContent = payload.clientEmail;
+
+        const summaryLines = [
+          "Business: " + payload.businessName + " (" + payload.mapsLink + ")",
+          "Top Services: " + payload.mainServices,
+          "Areas Covered: " + payload.serviceAreas,
+          "Trust Signals: " + payload.trustSignals,
+          "Delivery Email: " + payload.clientEmail
+        ].join("\n");
+        document.getElementById("confSummary").textContent = summaryLines;
+
+        if (sentViaWebhook) {
+          const note = document.getElementById("webhookStatusNote");
+          note.style.display = "block";
+          note.textContent = "Your intake brief has been delivered directly to our production team.";
+        } else if (!isLocal) {
+          // Hosted statically without Formspree yet -> provide 1-click mailto backup so zero orders can be lost
+          const subject = encodeURIComponent("48-Hour GBP Upgrade Intake: " + payload.businessName);
+          const body = encodeURIComponent(summaryLines + "\n\n---\nStudio Import Code:\n" + latestImportCode);
+          const mailtoBtn = document.getElementById("mailtoFallbackBtn");
+          mailtoBtn.href = "mailto:" + cfg.contactEmail + "?subject=" + subject + "&body=" + body;
+          document.getElementById("mailtoFallbackBox").style.display = "block";
+        }
+
+        if (isLocal) {
+          document.getElementById("localStudioJump").style.display = "block";
+          document.getElementById("openInStudioBtn").href =
+            "studio.html?orderId=" + encodeURIComponent(savedOrder.id);
+        }
+      });
+
+      document.getElementById("copyImportCodeBtn").addEventListener("click", function () {
+        if (!latestImportCode) return;
+        navigator.clipboard.writeText(latestImportCode).then(() => {
+          this.textContent = "✓ Import Code Copied!";
+          setTimeout(() => (this.textContent = "Copy Studio Import Code"), 2000);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
