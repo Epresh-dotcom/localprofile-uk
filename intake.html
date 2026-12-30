@@ -40,7 +40,12 @@
           </p>
         </div>
 
-        <form id="gbpIntakeForm">
+        <form id="gbpIntakeForm" name="gbp-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="gbp-intake" />
+          <input type="hidden" name="subject" value="New £79 GBP Upgrade Order (%{submissionId})" />
+          <input type="hidden" name="checkoutSessionId" id="hiddenSessionId" value="" />
+          <input type="hidden" name="studioImportCode" id="hiddenImportCode" value="" />
+          <p style="display:none;"><label>Do not fill this out: <input name="bot-field" /></label></p>
           <!-- Question 1: Business name & Google Maps link (or postcode) -->
           <div class="form-group">
             <label class="form-label" for="businessName">1. Business name &amp; Google Maps link (or postcode) *</label>
@@ -124,7 +129,7 @@
             <input
               type="email"
               id="clientEmail"
-              name="clientEmail"
+              name="email"
               class="form-control"
               placeholder="you@yourbusiness.co.uk"
               required
@@ -251,9 +256,25 @@
         // 2. Encode portable Studio Import Code (safe UTF-8 base64)
         const jsonStr = JSON.stringify(payload);
         latestImportCode = "GBP-BRIEF:" + btoa(unescape(encodeURIComponent(jsonStr)));
+        document.getElementById("hiddenSessionId").value = params.get("session_id") || "";
+        document.getElementById("hiddenImportCode").value = latestImportCode;
 
-        // 3. Optional remote webhook / FormSubmit / Formspree submission for hosted deployments
+        // 3. Native Netlify Forms submission (when hosted on Netlify) + optional FormSubmit/Formspree webhook
         let sentViaWebhook = false;
+        if (location.hostname.includes("netlify.app") || (!isLocal && location.protocol.startsWith("http"))) {
+          try {
+            const formDataBody = new URLSearchParams(new FormData(e.target)).toString();
+            const nfResp = await fetch("/intake.html", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: formDataBody
+            });
+            if (nfResp.ok) sentViaWebhook = true;
+          } catch (nfErr) {
+            console.warn("Netlify Forms POST skipped or failed:", nfErr);
+          }
+        }
+
         if (cfg.formEndpoint && cfg.formEndpoint.trim() !== "") {
           try {
             const resp = await fetch(cfg.formEndpoint.trim(), {
